@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coast to Hills: Explore Mangaluru & Kodagu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --coast:#1a6b8a; --coastL:#4db8d4; --hill:#2d5a27; --hillM:#4a7c59; --coffee:#6b3a2a; --dark:#1a1a1a; --text:#2c2c2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; color:var(--text); overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(10,10,10,0.85); backdrop-filter:blur(12px); padding:0 2rem; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; color:#fff; text-decoration:none; }
+  .nav-logo span { color:var(--coastL); }
+  .nav-links { display:flex; gap:0.25rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.8rem; font-weight:500; padding:0.4rem 0.75rem; border-radius:4px; transition:all 0.2s; letter-spacing:0.04em; text-transform:uppercase; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(255,255,255,0.1); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:24px; height:2px; background:#fff; border-radius:2px; }
+
+  .page { min-height:100vh; padding-top:64px; }
+
+  .hero { height:calc(100vh - 64px); position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(135deg,#0d2b3e,#1a4a2e); }
+  .hero-bg { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; }
+  .hero-half { height:100%; position:relative; }
+  .hero-half-coast { background:linear-gradient(135deg,#0a2a40,#1a6b8a,#4db8d4); }
+  .hero-half-hills { background:linear-gradient(135deg,#1a3d1a,#2d5a27,#4a7c59); }
+  .hero-half::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.35); }
+  .hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:2rem; max-width:800px; }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,6vw,5rem); font-weight:900; line-height:1.05; margin-bottom:1rem; }
+  .hero-title .coast-word { color:var(--coastL); }
+  .hero-title .hills-word { color:#8fc98f; }
+  .hero-subtitle { font-size:1.1rem; color:rgba(255,255,255,0.8); margin-bottom:2rem; }
+  .hero-ctas { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:0.85rem 2rem; color:#fff; border:2px solid; border-radius:3px; font-size:0.85rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; transition:all 0.3s; text-decoration:none; display:inline-block; }
+  .btn-coast { background:var(--coast); border-color:var(--coastL); }
+  .btn-hills { background:var(--hill); border-color:var(--hillM); }
+  .btn:hover { transform:translateY(-2px); opacity:0.9; }
+
+  .home-dest-section { display:grid; grid-template-columns:1fr 1fr; min-height:320px; }
+  .dest-panel { padding:3rem 2rem; cursor:pointer; transition:all 0.3s; }
+  .dest-panel-coast { background:linear-gradient(135deg,#e8f4f8,#c5e8f0); }
+  .dest-panel-hills { background:linear-gradient(135deg,#e8f0e8,#c5d9c5); }
+  .dest-panel:hover { transform:scale(1.01); }
+  .dest-panel h2 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:0.75rem; }
+  .dest-panel p { font-size:1rem; line-height:1.6; margin-bottom:1rem; }
+  .dest-panel a { font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; padding:0.5rem 1rem; border:2px solid; border-radius:2px; }
+
+  .page-header { padding:4rem 2rem 3rem; text-align:center; color:#fff; }
+  .page-header-coast { background:linear-gradient(135deg,#0d2f3f,#1a6b8a); }
+  .page-header-hills { background:linear-gradient(135deg,#1a2e1a,#2d5a27); }
+  .page-header-food { background:linear-gradient(135deg,#3d1a0a,#8b3a1a); }
+  .page-header-tips { background:linear-gradient(135deg,#1a1a3d,#2a3a6b); }
+  .page-header-gallery { background:linear-gradient(135deg,#1a1a1a,#3a3a3a); }
+  .page-header-contact { background:linear-gradient(135deg,#0d2f3f,#2d5a27); }
+  .page-header-about { background:linear-gradient(135deg,#2a1a3d,#1a3d3d); }
+  .page-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:900; margin-bottom:0.5rem; }
+  .page-subtitle { font-size:1rem; opacity:0.85; max-width:600px; margin:0 auto; }
+
+  .section-content { max-width:1100px; margin:0 auto; padding:2rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:0.5rem; }
+  .divider-line { width:50px; height:3px; margin-bottom:1.5rem; border-radius:2px; }
+  .dl-coast { background:var(--coast); }
+  .dl-hills { background:var(--hill); }
+  .dl-food { background:var(--coffee); }
+  .dl-tips { background:#6a4a8a; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+  .card { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07); transition:all 0.3s; border:1px solid rgba(0,0,0,0.05); }
+  .card:hover { transform:translateY(-4px); box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+  .card-visual { height:140px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  .card-visual-coast { background:linear-gradient(135deg,#c5e8f0,#8fd0e0); }
+  .card-visual-hills { background:linear-gradient(135deg,#c5d9c5,#8fb89f); }
+  .card-visual-food { background:linear-gradient(135deg,#f0d5c0,#d4956a); }
+  .card-body { padding:1.1rem; }
+  .card-tag { font-size:0.7rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem; }
+  .card-title { font-family:'Playfair Display',serif; font-size:1.05rem; margin-bottom:0.4rem; }
+  .card-desc { font-size:0.9rem; color:#666; line-height:1.5; }
+
+  .about-split { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:1.5rem; }
+  .about-half { padding:2rem; }
+  .about-half-coast { background:#f5efe0; }
+  .about-half-hills { background:#f0f4ec; }
+  .about-half h3 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:0.75rem; }
+
+  .tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+  .tip-card { background:#fff; border-radius:8px; padding:1.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.07); border-left:4px solid; transition:transform 0.3s; }
+  .tip-card:hover { transform:translateX(4px); }
+  .tip-card-blue { border-color:var(--coast); }
+  .tip-card-green { border-color:var(--hill); }
+  .tip-card-orange { border-color:#d46a2a; }
+  .tip-card-purple { border-color:#6a4a8a; }
+  .tip-card h4 { font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:0.5rem; }
+  .tip-card ul { list-style:none; }
+  .tip-card ul li { font-size:0.9rem; color:#555; padding:0.25rem 0; border-bottom:1px solid rgba(0,0,0,0.05); }
+
+  .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-top:1.5rem; }
+  .gallery-item { border-radius:6px; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; font-size:2.5rem; transition:transform 0.3s; cursor:pointer; }
+  .gallery-item:hover { transform:scale(1.03); }
+  .g-coast-1 { background:linear-gradient(135deg,#1a6b8a,#4db8d4); }
+  .g-coast-2 { background:linear-gradient(135deg,#0d4a6b,#2a8aaa); }
+  .g-coast-3 { background:linear-gradient(135deg,#2a5a8a,#5a9ac8); }
+  .g-coast-4 { background:linear-gradient(135deg,#1a4a6a,#3a7a9a); }
+  .g-hills-1 { background:linear-gradient(135deg,#2d5a27,#4a7c59); }
+  .g-hills-2 { background:linear-gradient(135deg,#1a3d1a,#3a6a3a); }
+  .g-hills-3 { background:linear-gradient(135deg,#3a5a2a,#5a7c4a); }
+  .g-hills-4 { background:linear-gradient(135deg,#2a4a1a,#4a6a3a); }
+
+  .contact-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:2rem; margin-top:1.5rem; }
+  .contact-form { background:#f8f9fa; padding:2rem; border-radius:10px; }
+  .form-group { margin-bottom:1rem; }
+  .form-group label { display:block; font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; padding:0.7rem 1rem; border:1.5px solid #ddd; border-radius:5px; font-size:0.9rem; outline:none; }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--coast); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .submit-btn { width:100%; padding:0.85rem; background:linear-gradient(135deg,var(--coast),var(--hill)); color:#fff; border:none; border-radius:5px; font-size:0.9rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; }
+  .submit-btn:hover { opacity:0.9; }
+  .success-msg { display:none; background:#e8f5e9; border:1px solid #4caf50; padding:0.75rem; border-radius:6px; margin-bottom:1rem; color:#2e7d32; font-size:0.9rem; }
+  .success-msg.visible { display:block; }
+
+  footer { background:#0d0d0d; padding:2rem; color:rgba(255,255,255,0.5); text-align:center; }
+  footer p { font-size:0.85rem; }
+
+  @media (max-width:768px) {
+    .nav-links { display:none; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,10,0.97); padding:1rem; }
+    .nav-links.open { display:flex; }
+    .hamburger { display:flex; }
+    .home-dest-section { grid-template-columns:1fr; }
+    .about-split { grid-template-columns:1fr; }
+    .contact-layout { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .hero-ctas { flex-direction:column; align-items:center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Coast <span>&</span> Hills</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mangaluru.html">Mangaluru</a></li>
+    <li><a href="kodagu.html">Kodagu</a></li>
+    <li><a href="food.html">Food & Culture</a></li>
+    <li><a href="tips.html">Travel Tips</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"><div class="hero-half hero-half-coast"></div><div class="hero-half hero-half-hills"></div></div>
+    <div class="hero-content">
+      <marquee><h1 class="hero-title"><span class="coast-word">Coast</span> to <span class="hills-word">Hills</span><br>Explore Mangaluru & Kodagu</h1></marquee>
+      <p class="hero-subtitle">From the shores of the Arabian Sea to the misty coffee hills — one unforgettable Karnataka journey.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-coast" href="mangaluru.html">🌊 Mangaluru</a>
+        <a class="btn btn-hills" href="kodagu.html">🌿 Kodagu</a>
+      </div>
+    </div>
+  </section>
+  <div class="home-dest-section">
+    <div class="dest-panel dest-panel-coast" onclick="location.href='mangaluru.html'">
+      <marquee><h2>🌊 Mangaluru</h2></marquee>
+      <p>A vibrant port city of ancient temples, sun-drenched beaches, and Tulu culture.</p>
+      <a href="mangaluru.html" style="color:var(--coast); border-color:var(--coast);">Discover →</a>
+    </div>
+    <div class="dest-panel dest-panel-hills" onclick="location.href='kodagu.html'">
+      <marquee><h2>🌿 Kodagu</h2></marquee>
+      <p>India's coffee country — misty hills, waterfalls, and Kodava warrior heritage.</p>
+      <a href="kodagu.html" style="color:var(--hill); border-color:var(--hill);">Discover →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 Coast to Hills · Karnataka Tourism Guide · Made with ♥ for Karnataka</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+</script>
+</body>
+</html>
+

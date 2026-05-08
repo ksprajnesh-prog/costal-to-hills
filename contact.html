@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Coast to Hills</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --coast:#1a6b8a; --coastL:#4db8d4; --hill:#2d5a27; --hillM:#4a7c59; --coffee:#6b3a2a; --dark:#1a1a1a; --text:#2c2c2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; color:var(--text); overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(10,10,10,0.85); backdrop-filter:blur(12px); padding:0 2rem; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; color:#fff; text-decoration:none; }
+  .nav-logo span { color:var(--coastL); }
+  .nav-links { display:flex; gap:0.25rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.8rem; font-weight:500; padding:0.4rem 0.75rem; border-radius:4px; transition:all 0.2s; letter-spacing:0.04em; text-transform:uppercase; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(255,255,255,0.1); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:24px; height:2px; background:#fff; border-radius:2px; }
+
+  .page { min-height:100vh; padding-top:64px; }
+
+  .page-header { padding:4rem 2rem 3rem; text-align:center; color:#fff; }
+  .page-header-contact { background:linear-gradient(135deg,#0d2f3f,#2d5a27); }
+  .page-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:900; margin-bottom:0.5rem; }
+  .page-subtitle { font-size:1rem; opacity:0.85; max-width:600px; margin:0 auto; }
+
+  .section-content { max-width:1100px; margin:0 auto; padding:2rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:0.5rem; }
+
+  .contact-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:2rem; margin-top:1.5rem; }
+  .contact-form { background:#f8f9fa; padding:2rem; border-radius:10px; }
+  .form-group { margin-bottom:1rem; }
+  .form-group label { display:block; font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; padding:0.7rem 1rem; border:1.5px solid #ddd; border-radius:5px; font-size:0.9rem; outline:none; }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--coast); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .submit-btn { width:100%; padding:0.85rem; background:linear-gradient(135deg,var(--coast),var(--hill)); color:#fff; border:none; border-radius:5px; font-size:0.9rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; }
+  .submit-btn:hover { opacity:0.9; }
+  .success-msg { display:none; background:#e8f5e9; border:1px solid #4caf50; padding:0.75rem; border-radius:6px; margin-bottom:1rem; color:#2e7d32; font-size:0.9rem; }
+  .success-msg.visible { display:block; }
+
+  footer { background:#0d0d0d; padding:2rem; color:rgba(255,255,255,0.5); text-align:center; }
+  footer p { font-size:0.85rem; }
+
+  @media (max-width:768px) {
+    .nav-links { display:none; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,10,0.97); padding:1rem; }
+    .nav-links.open { display:flex; }
+    .hamburger { display:flex; }
+    .contact-layout { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Coast <span>&</span> Hills</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mangaluru.html">Mangaluru</a></li>
+    <li><a href="kodagu.html">Kodagu</a></li>
+    <li><a href="food.html">Food & Culture</a></li>
+    <li><a href="tips.html">Travel Tips</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="page-header page-header-contact">
+    <marquee><h1 class="page-title">Contact Us</h1></marquee>
+    <p class="page-subtitle">Have a question about your Karnataka trip?</p>
+  </div>
+  <div class="section-content">
+    <marquee><h2 class="section-title">Plan Your Adventure</h2></marquee>
+    <div class="contact-layout">
+      <div>
+        <marquee><h3 style="font-family:'Playfair Display',serif; margin-bottom:0.75rem; color:var(--coast);">Get in Touch</h3></marquee>
+        <p style="font-size:0.95rem; color:#555; margin-bottom:1rem;">We're here to help with travel advice and destination questions.</p>
+        <p>📍 Mangaluru & Madikeri, Karnataka</p>
+        <p>📧 explore@coasttohills.in</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+      <div class="contact-form">
+        <div class="success-msg" id="successMsg">✅ Thank you! We'll get back to you soon.</div>
+        <div class="form-group"><label>Name</label><input type="text" id="firstName" placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Message</label><textarea id="message" placeholder="Your message..."></textarea></div>
+        <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 Coast to Hills · Karnataka Tourism Guide · Made with ♥ for Karnataka</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  function submitForm() {
+    const n=document.getElementById('firstName').value.trim(), e=document.getElementById('email').value.trim(), m=document.getElementById('message').value.trim();
+    if(!n||!e||!m) { alert('Please fill in name, email, and message.'); return; }
+    document.getElementById('successMsg').classList.add('visible');
+    document.getElementById('firstName').value='';
+    document.getElementById('email').value='';
+    document.getElementById('message').value='';
+    setTimeout(()=>document.getElementById('successMsg').classList.remove('visible'),5000);
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Tips - Coast to Hills</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --coast:#1a6b8a; --coastL:#4db8d4; --hill:#2d5a27; --hillM:#4a7c59; --coffee:#6b3a2a; --dark:#1a1a1a; --text:#2c2c2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; color:var(--text); overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(10,10,10,0.85); backdrop-filter:blur(12px); padding:0 2rem; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; color:#fff; text-decoration:none; }
+  .nav-logo span { color:var(--coastL); }
+  .nav-links { display:flex; gap:0.25rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.8rem; font-weight:500; padding:0.4rem 0.75rem; border-radius:4px; transition:all 0.2s; letter-spacing:0.04em; text-transform:uppercase; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(255,255,255,0.1); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:24px; height:2px; background:#fff; border-radius:2px; }
+
+  .page { min-height:100vh; padding-top:64px; }
+
+  .page-header { padding:4rem 2rem 3rem; text-align:center; color:#fff; }
+  .page-header-tips { background:linear-gradient(135deg,#1a1a3d,#2a3a6b); }
+  .page-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:900; margin-bottom:0.5rem; }
+  .page-subtitle { font-size:1rem; opacity:0.85; max-width:600px; margin:0 auto; }
+
+  .section-content { max-width:1100px; margin:0 auto; padding:2rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:0.5rem; }
+  .divider-line { width:50px; height:3px; margin-bottom:1.5rem; border-radius:2px; }
+  .dl-tips { background:#6a4a8a; }
+
+  .tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+  .tip-card { background:#fff; border-radius:8px; padding:1.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.07); border-left:4px solid; transition:transform 0.3s; }
+  .tip-card:hover { transform:translateX(4px); }
+  .tip-card-blue { border-color:var(--coast); }
+  .tip-card-green { border-color:var(--hill); }
+  .tip-card-orange { border-color:#d46a2a; }
+  .tip-card-purple { border-color:#6a4a8a; }
+  .tip-card h4 { font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:0.5rem; }
+  .tip-card ul { list-style:none; }
+  .tip-card ul li { font-size:0.9rem; color:#555; padding:0.25rem 0; border-bottom:1px solid rgba(0,0,0,0.05); }
+
+  footer { background:#0d0d0d; padding:2rem; color:rgba(255,255,255,0.5); text-align:center; }
+  footer p { font-size:0.85rem; }
+
+  @media (max-width:768px) {
+    .nav-links { display:none; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,10,0.97); padding:1rem; }
+    .nav-links.open { display:flex; }
+    .hamburger { display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Coast <span>&</span> Hills</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mangaluru.html">Mangaluru</a></li>
+    <li><a href="kodagu.html">Kodagu</a></li>
+    <li><a href="food.html">Food & Culture</a></li>
+    <li><a href="tips.html" class="active">Travel Tips</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- TRAVEL TIPS -->
+<div class="page" id="page-tips">
+  <div class="page-header page-header-tips">
+    <marquee><h1 class="page-title">Travel Tips</h1></marquee>
+    <p class="page-subtitle">Plan your Karnataka coastal and hills adventure.</p>
+  </div>
+  <div class="section-content">
+    <marquee><h2 class="section-title">Essential Information</h2></marquee>
+    <div class="divider-line dl-tips"></div>
+    <div class="tips-grid">
+      <div class="tip-card tip-card-blue"><marquee><h4>📅 Best Season</h4></marquee><ul><li>Mangaluru: Oct–Mar</li><li>Kodagu: Sep–May</li><li>Dec–Jan ideal for both</li></ul></div>
+      <div class="tip-card tip-card-green"><marquee><h4>🗺️ Routes</h4></marquee><ul><li>Bangalore → Mysore → Madikeri → Mangaluru</li><li>Mangaluru → Madikeri: ~3.5 hrs</li></ul></div>
+      <div class="tip-card tip-card-orange"><marquee><h4>🚌 Getting There</h4></marquee><ul><li>Mangaluru has an international airport</li><li>KSRTC buses connect major cities</li></ul></div>
+      <div class="tip-card tip-card-purple"><marquee><h4>🎒 What to Pack</h4></marquee><ul><li>Light cotton for Mangaluru</li><li>Warm layers for Kodagu hills</li></ul></div>
+  </div>
+
+<footer>
+  <p>© 2024 Coast to Hills · Karnataka Tourism Guide · Made with ♥ for Karnataka</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+</script>
+</body>
+</html>

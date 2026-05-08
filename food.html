@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food & Culture - Coast to Hills</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --coast:#1a6b8a; --coastL:#4db8d4; --hill:#2d5a27; --hillM:#4a7c59; --coffee:#6b3a2a; --dark:#1a1a1a; --text:#2c2c2c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; color:var(--text); overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(10,10,10,0.85); backdrop-filter:blur(12px); padding:0 2rem; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; color:#fff; text-decoration:none; }
+  .nav-logo span { color:var(--coastL); }
+  .nav-links { display:flex; gap:0.25rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.8rem; font-weight:500; padding:0.4rem 0.75rem; border-radius:4px; transition:all 0.2s; letter-spacing:0.04em; text-transform:uppercase; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(255,255,255,0.1); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:24px; height:2px; background:#fff; border-radius:2px; }
+
+  .page { min-height:100vh; padding-top:64px; }
+
+  .page-header { padding:4rem 2rem 3rem; text-align:center; color:#fff; }
+  .page-header-food { background:linear-gradient(135deg,#3d1a0a,#8b3a1a); }
+  .page-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:900; margin-bottom:0.5rem; }
+  .page-subtitle { font-size:1rem; opacity:0.85; max-width:600px; margin:0 auto; }
+
+  .section-content { max-width:1100px; margin:0 auto; padding:2rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:0.5rem; }
+  .divider-line { width:50px; height:3px; margin-bottom:1.5rem; border-radius:2px; }
+  .dl-coast { background:var(--coast); }
+  .dl-food { background:var(--coffee); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+  .card { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07); transition:all 0.3s; border:1px solid rgba(0,0,0,0.05); }
+  .card:hover { transform:translateY(-4px); box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+  .card-visual { height:140px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  .card-visual-food { background:linear-gradient(135deg,#f0d5c0,#d4956a); }
+  .card-body { padding:1.1rem; }
+  .card-tag { font-size:0.7rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem; }
+  .card-title { font-family:'Playfair Display',serif; font-size:1.05rem; margin-bottom:0.4rem; }
+  .card-desc { font-size:0.9rem; color:#666; line-height:1.5; }
+
+  footer { background:#0d0d0d; padding:2rem; color:rgba(255,255,255,0.5); text-align:center; }
+  footer p { font-size:0.85rem; }
+
+  @media (max-width:768px) {
+    .nav-links { display:none; flex-direction:column; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,10,0.97); padding:1rem; }
+    .nav-links.open { display:flex; }
+    .hamburger { display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Coast <span>&</span> Hills</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mangaluru.html">Mangaluru</a></li>
+    <li><a href="kodagu.html">Kodagu</a></li>
+    <li><a href="food.html" class="active">Food & Culture</a></li>
+    <li><a href="tips.html">Travel Tips</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- FOOD & CULTURE -->
+<div class="page" id="page-food">
+  <div class="page-header page-header-food">
+    <marquee><h1 class="page-title">Food & Culture</h1></marquee>
+    <p class="page-subtitle">Two destinations, two distinct cuisines, two vibrant cultures.</p>
+  </div>
+  <div class="section-content">
+    <marquee><h2 class="section-title" style="color:var(--coast);">🌊 Mangalorean Cuisine</h2></marquee>
+    <div class="divider-line dl-coast"></div>
+    <div class="grid">
+      <div class="card"><div class="card-visual card-visual-food">🦀</div><div class="card-body"><marquee><h3 class="card-title">Fish Curry</h3></marquee><p class="card-desc">Coconut-based curry with fresh kingfish and spices.</p></div>
+      <div class="card"><div class="card-visual card-visual-food">🫓</div><div class="card-body"><marquee><h3 class="card-title">Neer Dosa</h3></marquee><p class="card-desc">Paper-thin rice crepes with coconut chutney.</p></div>
+      <div class="card"><div class="card-visual card-visual-food">🍛</div><div class="card-body"><marquee><h3 class="card-title">Chicken Sukka</h3></marquee><p class="card-desc">Dry chicken stir-fry with spices and coconut.</p></div>
+    </div>
+    <marquee><h2 class="section-title" style="color:var(--coffee); margin-top:2rem;">🌿 Kodava Culture & Cuisine</h2></marquee>
+    <div class="divider-line dl-food"></div>
+    <div class="grid">
+      <div class="card"><div class="card-visual card-visual-food">🐗</div><div class="card-body"><marquee><h3 class="card-title">Pandi Curry</h3></marquee><p class="card-desc">Slow-cooked pork in tangy kachampuli gravy.</p></div>
+      <div class="card"><div class="card-visual card-visual-food">🍚</div><div class="card-body"><marquee><h3 class="card-title">Kadambuttu</h3></marquee><p class="card-desc">Steamed rice dumplings perfect with curry.</p></div>
+      <div class="card"><div class="card-visual card-visual-food">☕</div><div class="card-body"><marquee><h3 class="card-title">Coorg Coffee</h3></marquee><p class="card-desc">Estate-fresh filter coffee from the hills.</p></div>
+    </div>
+</div>
+
+<footer>
+  <p>© 2024 Coast to Hills · Karnataka Tourism Guide · Made with ♥ for Karnataka</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+</script>
+</body>
+</html>
